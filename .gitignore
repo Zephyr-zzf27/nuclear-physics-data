@@ -1,0 +1,19 @@
+# Python artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.mypy_cache/
+.venv/
+venv/
+
+# Node / OS / Editor
+node_modules/
+.DS_Store
+Thumbs.db
+*.swp
+.vscode/
+.idea/

@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+title: "Nuclear Physics & Evaluated Nuclear Data Processing Workbench (nucdata)"
+message: "If you use this software, datasets, or technical monographs, please cite it using the metadata below."
+type: software
+authors:
+  - family-names: "Zhang"
+    given-names: "Zefeng"
+    email: "3526575431@qq.com"
+    affiliation: "College of Nuclear Science and Technology, Harbin Engineering University"
+repository-code: "https://github.com/Zephyr-zzf27/nuclear-physics-data"
+url: "https://zephyr-zzf27.github.io/nuclear-physics-data/"
+license: "MIT"
+version: "1.0.0"
+date-released: "2026-04-01"
+keywords:
+  - nuclear physics
+  - AME2020
+  - ENDF/B-VIII.0
+  - Voigt Doppler broadening
+  - Breit-Wigner resonance
+  - Watt fission spectrum
+  - two-group cross-section condensation
+  - reactor physics

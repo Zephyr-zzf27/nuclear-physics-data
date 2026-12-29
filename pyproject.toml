@@ -1,0 +1,48 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nucdata"
+version = "1.0.0"
+description = "First-principles microscopic nuclear structure, AME2020 masses, exact Voigt Doppler broadening, ENDF/B-VIII.0 Watt fission spectra, and two-group PWR cross-section condensation."
+readme = "README.md"
+license = { file = "LICENSE" }
+requires-python = ">=3.10"
+authors = [
+    { name = "Zefeng Zhang", email = "3526575431@qq.com" },
+]
+keywords = [
+    "nuclear-physics",
+    "AME2020",
+    "ENDF",
+    "Doppler-broadening",
+    "Voigt-profile",
+    "Breit-Wigner",
+    "Watt-spectrum",
+    "multigroup-condensation",
+    "reactor-physics",
+]
+classifiers = [
+    "Development Status :: 5 - Production/Stable",
+    "Intended Audience :: Science/Research",
+    "Intended Audience :: Education",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering :: Physics",
+]
+dependencies = [
+    "numpy>=1.24",
+    "scipy>=1.10",
+]
+
+[project.urls]
+Homepage = "https://zephyr-zzf27.github.io/nuclear-physics-data/"
+Repository = "https://github.com/Zephyr-zzf27/nuclear-physics-data"
+Issues = "https://github.com/Zephyr-zzf27/nuclear-physics-data/issues"
+
+[tool.setuptools.packages.find]
+include = ["nucdata*"]

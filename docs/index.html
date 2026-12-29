@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nuclear Physics &amp; Evaluated Data Workbench — nucdata</title>
+  <link rel="stylesheet" href="./vendor/katex.min.css" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="brand-group">
+        <a id="portal-back-link" class="back-link" href="https://zephyr-zzf27.github.io/?lang=en">
+          <span aria-hidden="true">&#8592;</span>
+          <span data-i18n="nav.portalHome">Portal Home</span>
+        </a>
+        <div class="brand-title-wrap">
+          <span class="brand-kicker" data-i18n="brand.kicker">ENDF/B-VIII.0 · AME2020 · nucdata</span>
+          <h1 class="brand-title" data-i18n="brand.title">Nuclear Physics &amp; Evaluated Data Workbench</h1>
+        </div>
+      </div>
+
+      <div class="header-controls">
+        <a class="pill-btn" href="https://github.com/Zephyr-zzf27/nuclear-physics-data" target="_blank" rel="noopener noreferrer" data-i18n="nav.repo">GitHub Repo</a>
+        <button id="lang-toggle" class="pill-btn" type="button" aria-label="Toggle language">中文</button>
+        <button id="theme-toggle" class="pill-btn" type="button" data-i18n="nav.themeDark">Dark</button>
+      </div>
+    </div>
+  </header>
+
+  <nav class="tab-bar-wrap" aria-label="Primary workbench views">
+    <div class="tab-bar">
+      <button class="tab-btn active" type="button" data-tab="doppler" data-i18n="tabs.doppler">1. Voigt Doppler Broadening Lab</button>
+      <button class="tab-btn" type="button" data-tab="semf" data-i18n="tabs.semf">2. SEMF, Watt Fission &amp; 2-Group Lab</button>
+      <button class="tab-btn" type="button" data-tab="reader" data-i18n="tabs.reader">3. 8-Chapter Bilingual Monographs</button>
+    </div>
+  </nav>
+
+  <main class="main-container">
+    <!-- ==================== TAB 1: VOIGT DOPPLER BROADENING LAB ==================== -->
+    <section id="tab-doppler" class="tab-panel active">
+      <div class="section-intro">
+        <div>
+          <h2 data-i18n="doppler.heading">Exact Voigt Doppler Broadening &amp; Resonance Self-Shielding Lab</h2>
+          <p data-i18n="doppler.desc">Compare 0 K Single-Level Breit–Wigner capture resonances against exact Faddeeva-function Voigt broadening across operating PWR fuel temperatures, proving area conservation and negative Doppler reactivity feedback.</p>
+        </div>
+        <span class="badge-mono" data-i18n="doppler.badge">Faddeeva w(z) · NRA Self-Shielding</span>
+      </div>
+
+      <div class="grid-lab">
+        <div>
+          <div class="card">
+            <h3 class="card-title" data-i18n="doppler.controlsTitle">Resonance &amp; Fuel Parameters</h3>
+
+            <div class="control-group">
+              <label class="control-label" for="res-select">
+                <span data-i18n="doppler.resLabel">ENDF/B-VIII.0 ²³⁸U Resonance</span>
+              </label>
+              <select id="res-select" class="editorial-select">
+                <option value="0" data-i18n="doppler.opt667">6.674 eV (Γ_n = 1.493 meV, Γ_γ = 23.0 meV)</option>
+                <option value="1" data-i18n="doppler.opt2087">20.871 eV (Γ_n = 10.09 meV, Γ_γ = 22.9 meV)</option>
+                <option value="2" data-i18n="doppler.opt3668">36.682 eV (Γ_n = 33.55 meV, Γ_γ = 22.9 meV)</option>
+              </select>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span data-i18n="doppler.tempLabel">Fuel Temperature T_f</span>
+                <span id="doppler-temp-val" class="control-val">900 K</span>
+              </div>
+              <input id="doppler-temp" type="range" min="300" max="1800" step="25" value="900" />
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span data-i18n="doppler.sigmaBLabel">Background Dilution σ_b</span>
+                <span id="doppler-sb-val" class="control-val">50 b</span>
+              </div>
+              <input id="doppler-sb" type="range" min="10" max="500" step="5" value="50" />
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span data-i18n="doppler.scaleLabel">Vertical Axis Scale</span>
+              </div>
+              <div class="scale-toggle-row">
+                <button id="scale-linear" class="pill-btn active" type="button" data-i18n="doppler.linear">Linear (Area)</button>
+                <button id="scale-log" class="pill-btn" type="button" data-i18n="doppler.log">Log (Wings)</button>
+              </div>
+            </div>
+
+            <div class="note-callout" id="doppler-physics-note" data-i18n="doppler.callout">
+              Total area ∫σ_γ(E,T)dE stays invariant with T, yet self-shielded I_eff(T) rises linearly with √T because broadened wings escape peak flux depression — driving prompt negative α_D &lt; 0.
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title" data-i18n="doppler.paramsTableTitle">Selected Resonance Constants</h3>
+            <table class="data-table">
+              <tbody>
+                <tr>
+                  <td data-i18n="doppler.paramE0">Peak Energy E₀</td>
+                  <td id="res-meta-e0" class="mono">6.674 eV</td>
+                </tr>
+                <tr>
+                  <td data-i18n="doppler.paramGamma">Natural Width Γ</td>
+                  <td id="res-meta-gamma" class="mono">24.493 meV</td>
+                </tr>
+                <tr>
+                  <td data-i18n="doppler.paramSig0">0 K Peak σ_γ0</td>
+                  <td id="res-meta-sig0" class="mono">22,522.5 b</td>
+                </tr>
+                <tr>
+                  <td data-i18n="doppler.paramExactArea">Exact Area (π/2)σ_γ0Γ</td>
+                  <td id="res-meta-area" class="mono">866.52 b·eV</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div>
+          <div class="kpi-grid">
+            <div class="kpi-box">
+              <div class="kpi-label" data-i18n="doppler.kpiDelta">Doppler Width Δ(T)</div>
+              <div id="kpi-delta" class="kpi-value accent-blue">0.0937 eV</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label" data-i18n="doppler.kpiPeak">Peak σ_γ(E₀, T)</div>
+              <div id="kpi-peak" class="kpi-value accent-terra">4,530.6 b</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label" data-i18n="doppler.kpiArea">Integrated Area ∫σ_γ dE</div>
+              <div id="kpi-area" class="kpi-value">865.1 b·eV</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label" data-i18n="doppler.kpiIeff">Self-Shielded I_eff(T)</div>
+              <div id="kpi-ieff" class="kpi-value accent-pine">5.850 b</div>
+            </div>
+            <div class="kpi-box">
+              <div class="kpi-label" data-i18n="doppler.kpiIinf">Infinite Dilution I_∞</div>
+              <div id="kpi-iinf" class="kpi-value">129.8 b</div>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title" data-i18n="doppler.chartMainTitle">0 K Breit–Wigner vs. Doppler-Broadened Voigt Profile σ_γ(E, T)</h3>
+            <div class="canvas-wrap">
+              <canvas id="canvas-doppler-main" width="900" height="370"></canvas>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3 class="card-title" data-i18n="doppler.chartIeffTitle">Effective Resonance Integral I_eff(T, σ_b) vs. √T_fuel</h3>
+            <div class="canvas-wrap">
+              <canvas id="canvas-doppler-ieff" width="900" height="240"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: SEMF, WATT FISSION & 2-GROUP LAB ==================== -->
+    <section id="tab-semf" class="tab-panel">
+      <div class="section-intro">
+        <div>
+          <h2 data-i18n="semf.heading">SEMF Binding Energy, Shell Residuals, Watt Fission &amp; 2-Group Condensation Lab</h2>
+          <p data-i18n="semf.desc">Inspect any (Z, A) nuclide against the 87-nuclide AME2020 table, analyze ENDF/B-VIII.0 Watt prompt fission spectra &amp; bimodal yields, and condense continuous cross sections into 2-group PWR diffusion constants.</p>
+        </div>
+        <span class="badge-mono" data-i18n="semf.badge">AME2020 · ENDF/B-VIII.0 · 2-Group PWR</span>
+      </div>
+
+      <!-- Sub-panel A: SEMF & AME2020 Inspector -->
+      <div class="card">
+        <h3 class="card-title" data-i18n="semf.cardA">A. Interactive (Z, A) SEMF &amp; AME2020 Shell Residual Inspector</h3>
+        <div class="grid-lab">
+          <div>
+            <div class="control-group">
+              <label class="control-label" for="nuclide-preset">
+                <span data-i18n="semf.presetLabel">Evaluated AME2020 Quick Select</span>
+              </label>
+              <select id="nuclide-preset" class="editorial-select">
+                <option value="2,4" data-i18n="semf.optHe4">He-4 (Z=2, A=4 · Doubly-magic α)</option>
+                <option value="8,16" data-i18n="semf.optO16">O-16 (Z=8, A=16 · Doubly-magic)</option>
+                <option value="26,56" data-i18n="semf.optFe56">Fe-56 (Z=26, A=56 · Iron-peak steel)</option>
+                <option value="28,62" data-i18n="semf.optNi62">Ni-62 (Z=28, A=62 · Global B/A max)</option>
+                <option value="40,90" data-i18n="semf.optZr90">Zr-90 (Z=40, A=90 · Magic N=50 cladding)</option>
+                <option value="50,132" data-i18n="semf.optSn132">Sn-132 (Z=50, A=132 · Doubly-magic fission anchor)</option>
+                <option value="54,135" data-i18n="semf.optXe135">Xe-135 (Z=54, A=135 · 2.65 Mb thermal poison)</option>
+                <option value="82,208" data-i18n="semf.optPb208">Pb-208 (Z=82, A=208 · Doubly-magic shield)</option>
+                <option value="92,235" selected data-i18n="semf.optU235">U-235 (Z=92, A=235 · PWR fissile fuel)</option>
+                <option value="92,238" data-i18n="semf.optU238">U-238 (Z=92, A=238 · Fertile Doppler fuel)</option>
+                <option value="94,239" data-i18n="semf.optPu239">Pu-239 (Z=94, A=239 · Bred fissile fuel)</option>
+              </select>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span data-i18n="semf.zLabel">Proton Number Z</span>
+                <span id="semf-z-val" class="control-val">92</span>
+              </div>
+              <input id="semf-z" type="range" min="1" max="100" step="1" value="92" />
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span data-i18n="semf.aLabel">Mass Number A</span>
+                <span id="semf-a-val" class="control-val">235</span>
+              </div>
+              <input id="semf-a" type="range" min="2" max="250" step="1" value="235" />
+            </div>
+
+            <table class="data-table">
+              <tbody>
+                <tr><td data-i18n="semf.rowVol">Volume (+a_v A)</td><td id="semf-t-vol" class="mono"></td></tr>
+                <tr><td data-i18n="semf.rowSurf">Surface (−a_s A²/³)</td><td id="semf-t-surf" class="mono"></td></tr>
+                <tr><td data-i18n="semf.rowCoul">Coulomb (−a_c Z(Z−1)A⁻¹/³)</td><td id="semf-t-coul" class="mono"></td></tr>
+                <tr><td data-i18n="semf.rowAsym">Asymmetry (−a_a (N−Z)²/A)</td><td id="semf-t-asym" class="mono"></td></tr>
+                <tr><td data-i18n="semf.rowPair">Pairing δ(Z, A)</td><td id="semf-t-pair" class="mono"></td></tr>
+                <tr><td data-i18n="semf.rowZmin">β-Stability Valley Z_min(A)</td><td id="semf-t-zmin" class="mono"></td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div>
+            <div class="kpi-grid">
+              <div class="kpi-box">
+                <div class="kpi-label" data-i18n="semf.kpiSelected">Selected Nuclide</div>
+                <div id="semf-kpi-nuc" class="kpi-value accent-blue">U-235</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-label" data-i18n="semf.kpiSemfBA">SEMF B/A (MeV)</div>
+                <div id="semf-kpi-semfba" class="kpi-value">7.6301</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-label" data-i18n="semf.kpiAmeBA">AME2020 B/A (MeV)</div>
+                <div id="semf-kpi-ameba" class="kpi-value accent-pine">7.5909</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-label" data-i18n="semf.kpiRes">Shell Residual ΔB</div>
+                <div id="semf-kpi-res" class="kpi-value accent-terra">-9.207 MeV</div>
+              </div>
+            </div>
+
+            <div class="canvas-wrap">
+              <canvas id="canvas-semf" width="880" height="310"></canvas>
+            </div>
+            <div id="semf-nuclide-note" class="note-callout"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sub-panel B: Watt Fission Spectrum & Bimodal Yields -->
+      <div class="card">
+        <h3 class="card-title" data-i18n="fission.cardB">B. Watt Prompt Fission Spectrum χ(E), Bimodal Mass Yield Y(A) &amp; Delayed Neutrons</h3>
+        <div class="grid-two-col">
+          <div>
+            <div class="control-group">
+              <label class="control-label" for="watt-nuc">
+                <span data-i18n="fission.nucLabel">Fissioning Nuclide</span>
+              </label>
+              <select id="watt-nuc" class="editorial-select">
+                <option value="U-235" data-i18n="fission.optU235">U-235 (thermal · a=1.012, b=2.249, β=650 pcm)</option>
+                <option value="Pu-239" data-i18n="fission.optPu239">Pu-239 (thermal · a=1.036, b=2.889, β=210 pcm)</option>
+                <option value="U-233" data-i18n="fission.optU233">U-233 (thermal · a=1.023, b=2.573, β=266 pcm)</option>
+                <option value="Cf-252" data-i18n="fission.optCf252">Cf-252 (spontaneous · a=1.025, b=2.926)</option>
+              </select>
+            </div>
+            <div class="control-group">
+              <div class="control-label">
+                <span data-i18n="fission.ethLabel">Threshold Tail Energy E_th</span>
+                <span id="watt-eth-val" class="control-val">10.25 MeV</span>
+              </div>
+              <input id="watt-eth" type="range" min="1.0" max="14.0" step="0.05" value="10.25" />
+            </div>
+            <div class="kpi-grid">
+              <div class="kpi-box">
+                <div class="kpi-label" data-i18n="fission.kpiEbar">Mean Energy Ē</div>
+                <div id="watt-kpi-ebar" class="kpi-value accent-blue">2.031 MeV</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-label" data-i18n="fission.kpiEp">Most Probable E_p</div>
+                <div id="watt-kpi-ep" class="kpi-value">0.743 MeV</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-label" data-i18n="fission.kpiTail">Tail Fraction (E ≥ E_th)</div>
+                <div id="watt-kpi-tail" class="kpi-value accent-terra">0.107%</div>
+              </div>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="canvas-watt" width="600" height="270"></canvas>
+            </div>
+          </div>
+
+          <div>
+            <div class="kpi-grid">
+              <div class="kpi-box">
+                <div class="kpi-label" data-i18n="fission.kpiSumY">Total Mass Yield ΣY(A)</div>
+                <div class="kpi-value accent-pine">200.0%</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-label" data-i18n="fission.kpiBetaU">β (²³⁵U thermal)</div>
+                <div class="kpi-value accent-blue">650 pcm</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-label" data-i18n="fission.kpiBetaPu">β (²³⁹Pu thermal)</div>
+                <div class="kpi-value accent-terra">210 pcm</div>
+              </div>
+            </div>
+            <div class="canvas-wrap">
+              <canvas id="canvas-yields" width="600" height="335"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sub-panel C: Live 2-Group PWR Condensation Calculator -->
+      <div class="card">
+        <h3 class="card-title" data-i18n="cond.cardC">C. Interactive 2-Group PWR Cross-Section Condensation Calculator</h3>
+        <p class="card-sub" data-i18n="cond.sub">Flux-weighted condensation across E_cut = 0.625 eV directly linking microscopic ENDF/B-VIII.0 models to 2-group PWR diffusion constants.</p>
+        <div class="grid-lab">
+          <div>
+            <div class="control-group">
+              <div class="control-label">
+                <span data-i18n="cond.enrLabel">²³⁵U Enrichment (wt%)</span>
+                <span id="cond-enr-val" class="control-val">3.20%</span>
+              </div>
+              <input id="cond-enr" type="range" min="2.0" max="5.0" step="0.1" value="3.2" />
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span data-i18n="cond.borLabel">Soluble Boron C_B (ppm)</span>
+                <span id="cond-bor-val" class="control-val">600 ppm</span>
+              </div>
+              <input id="cond-bor" type="range" min="0" max="1800" step="50" value="600" />
+            </div>
+
+            <div class="control-group">
+              <div class="control-label">
+                <span data-i18n="cond.tfLabel">Fuel Temperature T_f (K)</span>
+                <span id="cond-tf-val" class="control-val">900 K</span>
+              </div>
+              <input id="cond-tf" type="range" min="300" max="1500" step="50" value="900" />
+            </div>
+          </div>
+
+          <div>
+            <div class="kpi-grid">
+              <div class="kpi-box">
+                <div class="kpi-label" data-i18n="cond.kpiD">D₁ / D₂ (cm)</div>
+                <div id="cond-kpi-d" class="kpi-value accent-blue">1.528 / 0.394</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-label" data-i18n="cond.kpiSa">Σ_a1 / Σ_a2 (cm⁻¹)</div>
+                <div id="cond-kpi-sa" class="kpi-value">0.00925 / 0.08572</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-label" data-i18n="cond.kpiS12">Σ_1→2 / Σ_R1 (cm⁻¹)</div>
+                <div id="cond-kpi-s12" class="kpi-value">0.02113 / 0.03038</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-label" data-i18n="cond.kpiNsf">νΣ_f1 / νΣ_f2 (cm⁻¹)</div>
+                <div id="cond-kpi-nsf" class="kpi-value">0.00689 / 0.13147</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-label" data-i18n="cond.kpiKinf">2-Group k_∞</div>
+                <div id="cond-kpi-kinf" class="kpi-value accent-pine">1.2936</div>
+              </div>
+              <div class="kpi-box">
+                <div class="kpi-label" data-i18n="cond.kpiAlphaD">Doppler α_D (pcm/K)</div>
+                <div id="cond-kpi-alphad" class="kpi-value accent-terra">-1.65</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: 8-CHAPTER BILINGUAL MONOGRAPH READER ==================== -->
+    <section id="tab-reader" class="tab-panel">
+      <div class="section-intro">
+        <div>
+          <h2 data-i18n="reader.heading">Eight-Chapter Bilingual Technical Monographs</h2>
+          <p data-i18n="reader.desc">Complete textbook-cited nuclear physics &amp; evaluated data notes with offline KaTeX mathematics, clickable vector SVG figures, and instant EN ↔ 中文 switching.</p>
+        </div>
+        <span class="badge-mono" data-i18n="reader.badge">8 Chapters · Offline KaTeX · 6 Vector SVGs</span>
+      </div>
+
+      <div class="reader-layout">
+        <aside class="reader-sidebar card">
+          <input id="chapter-search" class="editorial-input" type="search" data-i18n-placeholder="reader.searchPlaceholder" placeholder="Filter chapters or formulas..." />
+          <ul id="chapter-list" class="chapter-list"></ul>
+        </aside>
+
+        <article class="monograph-article">
+          <div id="monograph-body"></div>
+          <div class="reader-nav-footer">
+            <button id="btn-prev-ch" class="pill-btn" type="button" data-i18n="reader.prev">&#8592; Previous Chapter</button>
+            <button id="btn-next-ch" class="pill-btn" type="button" data-i18n="reader.next">Next Chapter &#8594;</button>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <span data-i18n="footer.author">Zefeng Zhang (Zephyr-zzf27) · College of Nuclear Science and Technology, Harbin Engineering University</span>
+    <span data-i18n="footer.refs">Primary References: AME2020 · ENDF/B-VIII.0 · K. S. Krane · 卢希庭《原子核物理》 · 谢仲生《核反应堆物理分析》</span>
+  </footer>
+
+  <!-- SVG Figure Zoom Lightbox -->
+  <div id="svg-lightbox" class="lightbox-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="lightbox-inner">
+      <div class="lightbox-toolbar">
+        <span id="lightbox-caption"></span>
+        <button id="lightbox-close" class="pill-btn" type="button" data-i18n="reader.closeZoom">Close (Esc)</button>
+      </div>
+      <img id="lightbox-img" src="" alt="" />
+    </div>
+  </div>
+
+  <script src="./vendor/katex.min.js"></script>
+  <script src="./vendor/auto-render.min.js"></script>
+  <script src="./vendor/marked.umd.js"></script>
+  <script src="./data/bundle.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>

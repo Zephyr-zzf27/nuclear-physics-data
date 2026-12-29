@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 440" width="960" height="440" role="img" aria-label="Microscopic ENDF/AME2020 to Macroscopic Reactor Physics Dataflow">
+  <title>Microscopic ENDF/AME2020 to Macroscopic Reactor Physics Dataflow</title>
+  <style>
+    .title { font: 700 16px 'Georgia', 'Times New Roman', serif; fill: #16181D; }
+    .subtitle { font: 400 11.5px 'Inter', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; fill: #5A606B; }
+    .panel-title { font: 700 12.5px 'Inter', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; fill: #16181D; }
+    .axis-label { font: 600 11.5px 'Inter', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; fill: #16181D; }
+    .tick { font: 400 10px 'Consolas', 'SFMono-Regular', 'Courier New', monospace; fill: #5A606B; }
+    .anno { font: 500 10px 'Inter', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; fill: #16181D; }
+    .anno-mono { font: 600 9.8px 'Consolas', 'SFMono-Regular', 'Courier New', monospace; fill: #16181D; }
+    .legend { font: 500 10.5px 'Inter', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; fill: #16181D; }
+    .box-head { font: 700 11.5px 'Inter', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; fill: #16181D; }
+    .box-sub { font: 400 10px 'Inter', 'Segoe UI', 'Helvetica Neue', Arial, sans-serif; fill: #5A606B; }
+    .box-eq { font: 600 10px 'Consolas', 'SFMono-Regular', 'Courier New', monospace; fill: #123B5D; }
+  </style>
+  <rect x="0" y="0" width="960" height="440" fill="#FFFFFF" />
+  <rect x="0.5" y="0.5" width="959" height="439" fill="none" stroke="#D4D0C5" stroke-width="1" />
+  <defs>
+    <marker id="arrow-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#123B5D" />
+    </marker>
+    <marker id="arrow-terra" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#9A3412" />
+    </marker>
+  </defs>
+  <text x="28" y="29" class="title">Fig. 6 — Nuclear Data Processing Architecture: Microscopic ENDF/AME2020 → Macroscopic Core Physics</text>
+  <text x="28" y="46" class="subtitle">Traceable four-stage NJOY-style dataflow implemented in nucdata (Pillar 02) feeding deterministic diffusion (Pillar 03) and Monte Carlo transport (Pillar 04).</text>
+  <rect x="32" y="76" width="200" height="186" rx="6" fill="#FFFFFF" stroke="#123B5D" stroke-width="1.6" />
+  <rect x="32" y="76" width="200" height="24" rx="5" fill="#123B5D" />
+  <rect x="32" y="94" width="200" height="6" fill="#123B5D" />
+  <text x="42" y="92" style="font: 700 9.5px 'Consolas', 'SFMono-Regular', 'Courier New', monospace; fill: #FFFFFF;">STAGE 1 · RAW DATA</text>
+  <text x="42" y="118" class="box-head">AME2020 &amp; ENDF/B-VIII.0</text>
+  <text x="42" y="138" class="box-sub">• 87 nuclide mass excesses Δ</text>
+  <text x="42" y="155" class="box-sub">• SLBW resonance parameters</text>
+  <text x="42" y="172" class="box-sub">• Watt χ(E) &amp; Y(A) yields</text>
+  <text x="42" y="189" class="box-sub">• 6-group delayed β_i, λ_i</text>
+  <rect x="40" y="208" width="184" height="24" rx="3" fill="#F7F6F2" stroke="#D4D0C5" />
+  <text x="132.0" y="224" text-anchor="middle" class="box-eq">B(Z,A) = Zm_H + Nm_n − M</text>
+  <text x="132.0" y="250" text-anchor="middle" class="tick">nucdata.masses &amp; fission</text>
+  <rect x="264" y="76" width="200" height="186" rx="6" fill="#FFFFFF" stroke="#9A3412" stroke-width="1.6" />
+  <rect x="264" y="76" width="200" height="24" rx="5" fill="#9A3412" />
+  <rect x="264" y="94" width="200" height="6" fill="#9A3412" />
+  <text x="274" y="92" style="font: 700 9.5px 'Consolas', 'SFMono-Regular', 'Courier New', monospace; fill: #FFFFFF;">STAGE 2 · BROADENING</text>
+  <text x="274" y="118" class="box-head">Voigt Doppler (BROADR)</text>
+  <text x="274" y="138" class="box-sub">• 0 K SLBW reconstruction</text>
+  <text x="274" y="155" class="box-sub">• Faddeeva w(z) convolution</text>
+  <text x="274" y="172" class="box-sub">• T_f = 300 → 1800 K</text>
+  <text x="274" y="189" class="box-sub">• Area ∫σ_γ dE conserved</text>
+  <rect x="272" y="208" width="184" height="24" rx="3" fill="#F7F6F2" stroke="#D4D0C5" />
+  <text x="364.0" y="224" text-anchor="middle" class="box-eq">ψ(ξ,x) = (√π·ξ/2) Re[w(z)]</text>
+  <text x="364.0" y="250" text-anchor="middle" class="tick">nucdata.resonances</text>
+  <rect x="496" y="76" width="200" height="186" rx="6" fill="#FFFFFF" stroke="#1F6E5C" stroke-width="1.6" />
+  <rect x="496" y="76" width="200" height="24" rx="5" fill="#1F6E5C" />
+  <rect x="496" y="94" width="200" height="6" fill="#1F6E5C" />
+  <text x="506" y="92" style="font: 700 9.5px 'Consolas', 'SFMono-Regular', 'Courier New', monospace; fill: #FFFFFF;">STAGE 3 · SELF-SHIELD</text>
+  <text x="506" y="118" class="box-head">NRA &amp; Spectrum Weighting</text>
+  <text x="506" y="138" class="box-sub">• Bondarenko dilution σ_b</text>
+  <text x="506" y="155" class="box-sub">• Flux dip σ_b/(σ_t + σ_b)</text>
+  <text x="506" y="172" class="box-sub">• 3-region PWR φ(E)</text>
+  <text x="506" y="189" class="box-sub">• I_eff(T) ∝ √T ⇒ α_D &lt; 0</text>
+  <rect x="504" y="208" width="184" height="24" rx="3" fill="#F7F6F2" stroke="#D4D0C5" />
+  <text x="596.0" y="224" text-anchor="middle" class="box-eq">σ̄_g = ∫σ(E)φ(E)dE / Φ_g</text>
+  <text x="596.0" y="250" text-anchor="middle" class="tick">nucdata.condensation</text>
+  <rect x="728" y="76" width="200" height="186" rx="6" fill="#FFFFFF" stroke="#5B4B8A" stroke-width="1.6" />
+  <rect x="728" y="76" width="200" height="24" rx="5" fill="#5B4B8A" />
+  <rect x="728" y="94" width="200" height="6" fill="#5B4B8A" />
+  <text x="738" y="92" style="font: 700 9.5px 'Consolas', 'SFMono-Regular', 'Courier New', monospace; fill: #FFFFFF;">STAGE 4 · HOMOGENIZE</text>
+  <text x="738" y="118" class="box-head">2-Group PWR Constants</text>
+  <text x="738" y="138" class="box-sub">• D₁ = 1.53 cm, D₂ = 0.39 cm</text>
+  <text x="738" y="155" class="box-sub">• Σ_a1, Σ_a2, Σ_1→2, νΣ_fg</text>
+  <text x="738" y="172" class="box-sub">• k_∞ = 1.294 (3.2%, 600 ppm)</text>
+  <text x="738" y="189" class="box-sub">• α_D = −1.65 pcm/K</text>
+  <rect x="736" y="208" width="184" height="24" rx="3" fill="#F7F6F2" stroke="#D4D0C5" />
+  <text x="828.0" y="224" text-anchor="middle" class="box-eq">k_∞ = νΣ_f1/Σ_R1 + p·ηf</text>
+  <text x="828.0" y="250" text-anchor="middle" class="tick">TwoGroupCondensedConstants</text>
+  <line x1="234" y1="169" x2="260" y2="169" stroke="#123B5D" stroke-width="2" marker-end="url(#arrow-blue)" />
+  <line x1="466" y1="169" x2="492" y2="169" stroke="#123B5D" stroke-width="2" marker-end="url(#arrow-blue)" />
+  <line x1="698" y1="169" x2="724" y2="169" stroke="#123B5D" stroke-width="2" marker-end="url(#arrow-blue)" />
+  <text x="32" y="294" class="panel-title">Downstream Ecosystem Consumers (Verified Parameter Handoff)</text>
+  <rect x="32" y="306" width="286" height="108" rx="6" fill="#F7F6F2" stroke="#123B5D" stroke-width="1.3" />
+  <text x="44" y="328" class="box-head" fill="#123B5D">Pillar 03 · reactor-physics-atlas</text>
+  <text x="44" y="346" class="anno">2-Group Diffusion &amp; Point Kinetics</text>
+  <text x="44" y="368" class="box-sub">Consumes D_g, Σ_ag, Σ_1→2, νΣ_fg &amp; 6-group β_i, λ_i</text>
+  <text x="44" y="388" class="anno-mono" fill="#5A606B">IAEA-2D benchmark · Xe-135 · α_D stability</text>
+  <rect x="338" y="306" width="286" height="108" rx="6" fill="#F7F6F2" stroke="#9A3412" stroke-width="1.3" />
+  <text x="350" y="328" class="box-head" fill="#9A3412">Pillar 04 · neutron-montecarlo-lab</text>
+  <text x="350" y="346" class="anno">Multigroup &amp; Continuous-Energy MC</text>
+  <text x="350" y="368" class="box-sub">Consumes Watt χ(E), SLBW resonances &amp; μ̄₀ scattering</text>
+  <text x="350" y="388" class="anno-mono" fill="#5A606B">k_eff power iteration · Shannon entropy · tallying</text>
+  <rect x="644" y="306" width="284" height="108" rx="6" fill="#F7F6F2" stroke="#1F6E5C" stroke-width="1.3" />
+  <text x="656" y="328" class="box-head" fill="#1F6E5C">Pillar 06 &amp; 07 · Shielding &amp; Control</text>
+  <text x="656" y="346" class="anno">Gamma Source Terms &amp; Multiphysics Feedback</text>
+  <text x="656" y="368" class="box-sub">Consumes N-16 activation tail, Co-60/Cs-137 &amp; α_D(T_f)</text>
+  <text x="656" y="388" class="anno-mono" fill="#5A606B">Point-kernel shielding · Coupled PWR transients</text>
+  <path d="M 828 262 L 828 282 L 175 282 L 175 304" fill="none" stroke="#123B5D" stroke-width="1.6" marker-end="url(#arrow-blue)" />
+  <path d="M 480 282 L 480 304" fill="none" stroke="#9A3412" stroke-width="1.6" marker-end="url(#arrow-terra)" />
+  <path d="M 828 282 L 786 282 L 786 304" fill="none" stroke="#123B5D" stroke-width="1.6" marker-end="url(#arrow-blue)" />
+</svg>
